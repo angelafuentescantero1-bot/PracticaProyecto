@@ -4,7 +4,8 @@ public class ScoreBoardManager : MonoBehaviour
 {
     //private int score;
     [SerializeField] TMP_Text scoreBoardText;
-    int save_score = 0;
+    public int save_score = 0;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -17,14 +18,19 @@ public class ScoreBoardManager : MonoBehaviour
     }
     public void SaveScore()
     {
-        save_score = GameSceneManager.Instance.score;
-        GameSceneManager.Instance.score = save_score;
+        GameSceneManager.Instance.save_score = GameSceneManager.Instance.score;
     }
 
     public void RestartScore()
     {
-        GameSceneManager.Instance.score = save_score;
+        GameSceneManager.Instance.score = GameSceneManager.Instance.save_score;
         scoreBoardText.text = GameSceneManager.Instance.score.ToString();
     }
 
+    public void Level1()
+    {
+        GameSceneManager.Instance.score = 0;
+        GameSceneManager.Instance.save_score = 0;
+            scoreBoardText.text = GameSceneManager.Instance.score.ToString();
+        }
 }

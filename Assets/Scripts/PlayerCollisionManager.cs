@@ -15,6 +15,7 @@ public class PlayerCollisionManager : MonoBehaviour
         if (gameoverText.activeSelf && Time.unscaledTime - tiempo >= 1f)
         {
             Time.timeScale = 1f;
+            RestartScore();
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
@@ -35,11 +36,20 @@ public class PlayerCollisionManager : MonoBehaviour
             scoreBoardManager.RestartScore();
         }
     }
+
     public void LoadNextLevel()
     {
         int CurrentScene = SceneManager.GetActiveScene().buildIndex;
-        SceneManager.LoadScene((CurrentScene + 1) % SceneManager.sceneCountInBuildSettings);
         
+        if (CurrentScene == 0)
+        {
+            ScoreBoardManager scoreBoardManager = FindAnyObjectByType<ScoreBoardManager>();
+            if (scoreBoardManager)
+            {
+                scoreBoardManager.SaveScore();
+            }
+        }
+        SceneManager.LoadScene((CurrentScene + 1) % SceneManager.sceneCountInBuildSettings);
     }
     public void GameOver()
     {
