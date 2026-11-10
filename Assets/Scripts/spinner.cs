@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class spinner : MonoBehaviour
 {
+    public float xAngle;
+    public float yAngle;
+    public float zAngle;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -11,6 +14,6 @@ public class spinner : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // transform.Rotate(xAngle* Time.deltaTime, yAngle* Time.deltaTime, zAngle* Time.deltaTime);
+         transform.Rotate(xAngle* Time.deltaTime, yAngle* Time.deltaTime, zAngle* Time.deltaTime);
     }
 }

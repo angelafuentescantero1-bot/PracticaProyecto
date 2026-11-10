@@ -31,6 +31,6 @@ public class ScoreBoardManager : MonoBehaviour
     {
         GameSceneManager.Instance.score = 0;
         GameSceneManager.Instance.save_score = 0;
-            scoreBoardText.text = GameSceneManager.Instance.score.ToString();
+        scoreBoardText.text = GameSceneManager.Instance.score.ToString();
         }
 }
